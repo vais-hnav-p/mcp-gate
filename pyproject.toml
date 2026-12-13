@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-audit"
+version = "0.1.0"
+description = "Scan MCP (Model Context Protocol) server configuration files for over-scoped permissions and exfiltration risk."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "vais-hnav-p" }]
+requires-python = ">=3.10"
+keywords = ["mcp", "security", "audit", "cli"]
+
+[project.scripts]
+mcp-audit = "mcp_audit.cli:main"
+
+[tool.setuptools]
+packages = ["mcp_audit"]

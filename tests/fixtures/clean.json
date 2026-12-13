@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "files": {
+      "command": "mcp-server-filesystem",
+      "args": ["/home/user/docs", "/home/user/notes"]
+    },
+    "git": {
+      "command": "gh",
+      "args": ["mcp"]
+    },
+    "local-tool": {
+      "command": "python",
+      "args": ["server.py"],
+      "env": {
+        "LOG_LEVEL": "info",
+        "PORT": "8080"
+      }
+    }
+  }
+}
