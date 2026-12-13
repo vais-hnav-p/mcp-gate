@@ -1,4 +1,4 @@
-"""Tests for mcp-audit (stdlib unittest only)."""
+"""Tests for mcp-gate (stdlib unittest only)."""
 
 import io
 import json
@@ -8,7 +8,7 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
-from mcp_audit import cli
+from mcp_gate import cli
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
@@ -95,7 +95,7 @@ class OutputTests(unittest.TestCase):
         self.assertIn("finding(s)", out)
         self.assertIn("cmd-shell", out)
         self.assertIn("severity", out)
-        self.assertIn("mcp-audit: clean", run(
+        self.assertIn("mcp-gate: clean", run(
             ["scan", str(FIXTURES / "clean.json")]
         )[1])
 
