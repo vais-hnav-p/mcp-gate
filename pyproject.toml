@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mcp-audit"
+name = "mcp-gate"
 version = "0.1.0"
 description = "Scan MCP (Model Context Protocol) server configuration files for over-scoped permissions and exfiltration risk."
 readme = "README.md"
@@ -13,7 +13,7 @@ requires-python = ">=3.10"
 keywords = ["mcp", "security", "audit", "cli"]
 
 [project.scripts]
-mcp-audit = "mcp_audit.cli:main"
+mcp-gate = "mcp_gate.cli:main"
 
 [tool.setuptools]
-packages = ["mcp_audit"]
+packages = ["mcp_gate"]
