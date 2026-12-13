@@ -1,4 +1,4 @@
-# mcp-audit
+# mcp-gate
 
 Scans MCP (Model Context Protocol) server configuration files for over-scoped
 permissions and exfiltration risk. Pure Python 3.10+, standard library only.
@@ -13,13 +13,13 @@ containing `*.json` files, and reports findings per server.
 pip install .
 ```
 
-Installs the `mcp-audit` console script. The package is also runnable without
-installing: `python -m mcp_audit`.
+Installs the `mcp-gate` console script. The package is also runnable without
+installing: `python -m mcp_gate`.
 
 ## Usage
 
 ```
-mcp-audit scan <path...> [--json] [--fail-on {low,medium,high,critical,none}]
+mcp-gate scan <path...> [--json] [--fail-on {low,medium,high,critical,none}]
 ```
 
 `<path...>` are MCP config JSON files and/or directories (scanned for `*.json`).
@@ -27,16 +27,16 @@ mcp-audit scan <path...> [--json] [--fail-on {low,medium,high,critical,none}]
 Examples:
 
 ```
-mcp-audit scan ~/.claude/claude_desktop_config.json
-mcp-audit scan ./mcp-configs/
-mcp-audit scan config.json --json
-mcp-audit scan config.json --fail-on medium
+mcp-gate scan ~/.claude/claude_desktop_config.json
+mcp-gate scan ./mcp-configs/
+mcp-gate scan config.json --json
+mcp-gate scan config.json --fail-on medium
 ```
 
-Sample output (`mcp-audit scan tests/fixtures/bad_all.json`):
+Sample output (`mcp-gate scan tests/fixtures/bad_all.json`):
 
 ```
-mcp-audit: 14 finding(s) in 1 file(s) [critical=1 high=7 medium=5 low=1]
+mcp-gate: 14 finding(s) in 1 file(s) [critical=1 high=7 medium=5 low=1]
 
 file                         server       rule         severity  message
 ---------------------------  -----------  -----------  --------  -------------------------------------------------------------------------------
@@ -74,8 +74,8 @@ JSON output (`--json`):
 Clean run:
 
 ```
-$ mcp-audit scan tests/fixtures/clean.json
-mcp-audit: clean - 0 findings in 1 file(s)
+$ mcp-gate scan tests/fixtures/clean.json
+mcp-gate: clean - 0 findings in 1 file(s)
 $ echo $?
 0
 ```
@@ -92,7 +92,7 @@ $ echo $?
 | `broad-fs` | medium | args contain root paths (`/`, `C:\`) or wide globs (`*`, `**`) |
 | `npx-remote` | low | `npx`/`node` invoked with a package name (supply-chain surface) |
 
-Allowlists live in `mcp_audit/cli.py` as constants: `KNOWN_SAFE_BINS` (never
+Allowlists live in `mcp_gate/cli.py` as constants: `KNOWN_SAFE_BINS` (never
 flagged by `unknown-bin`), `NEUTRAL_BINS` (`npx`, `node`, `python`, `uvx`, … —
 not auto-safe, not flagged by `unknown-bin`, but `npx`/`node` still get
 `npx-remote`), and `SUSPICIOUS_BINS` (flagged by `unknown-bin`).
